@@ -1,0 +1,50 @@
+
+{
+  "name": "anibrowsr",
+  "version": "4.0.0",
+  "description": "AniBrowsr ULTRA 4.0 — anime-themed Electron browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\"",
+    "build": "electron-builder --win nsis"
+  },
+  "keywords": [
+    "anibrowsr",
+    "browser",
+    "anime"
+  ],
+  "author": "Ani Studio",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ru.anistudio.anibrowsr",
+    "productName": "AniBrowsr",
+    "directories": {
+      "buildResources": "assets",
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release/**/*",
+      "!node_modules/.cache/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/anibrowsr.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/anibrowsr.ico",
+      "uninstallerIcon": "assets/anibrowsr.ico"
+    }
+  }
+}
